@@ -1,0 +1,94 @@
+/* ============================================================
+   motion.css — parallax & interaction layer
+   Pairs with motion.js. Loaded LAST so it can take ownership of
+   transforms that motion.js drives every frame, and add hover/
+   click affordances in the site's monochrome + accent language.
+   ============================================================ */
+
+/* once motion.js is live, the root gets .js-motion. We hand it the
+   transforms it owns and remove transitions that would smear a
+   per-frame rAF write. */
+
+/* ---- elements motion.js transforms each frame (no transition lag) ---- */
+.js-motion .hero .bg,
+.js-motion .hero h1,
+.js-motion .section-head,
+.js-motion .poster > img.poster-baked {
+  will-change: transform;
+}
+
+/* the hero art needs overscan so parallax translate never reveals an edge */
+.js-motion .hero .bg { transform-origin: center; }
+
+/* heading reveal animation (process.css headRise) sets transform with
+   fill:both, which would override the inline parallax transform forever.
+   Disable it under motion and let the wrapper's opacity reveal carry the
+   entrance instead — parallax owns heading transform. */
+.js-motion [data-reveal][data-visible] .section-head { animation: none; }
+
+/* poster art is scaled up so it can drift within the frame */
+.js-motion .poster > img.poster-baked { transform-origin: center; }
+
+/* ---- vinyl & CD: motion.js owns every disc/cover transform each frame ----
+   The shared 3D space (perspective + preserve-3d) lives in styles.css; here we
+   just kill transitions so the per-frame writes don't smear, and we do NOT set
+   a `perspective` property on the stage (that would override the viewport's and
+   it must stay preserve-3d for the disc to occlude behind the cover). */
+.js-motion .vinyl-stage .record,
+.js-motion .cd-stage .cd-disc,
+.js-motion .cd-stage .cd-case,
+.js-motion .vinyl-stage .vinyl-sleeve { transition: none; will-change: transform; }
+
+/* a subtle hint that the disc/record is interactive (click to switch) */
+.js-motion .vinyl-stage, .js-motion .cd-stage { cursor: pointer; }
+
+/* ---- poster / billboard 3D tilt (JS sets rotate; we set the stage) ---- */
+.js-motion .poster-grid, .js-motion .billboard-wrap { perspective: 1000px; }
+.js-motion .poster, .js-motion .billboard {
+  transform-style: preserve-3d;
+  transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease;
+}
+.js-motion .poster.tilting, .js-motion .billboard.tilting {
+  transition: transform .08s linear, box-shadow .2s ease;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+}
+
+/* ---- NAV links & hero tags: animated underline / glow ---- */
+.nav .links a { position: relative; }
+.nav .links a::after {
+  content: ""; position: absolute; left: 0; right: 100%; bottom: -5px; height: 1px;
+  background: var(--accent); transition: right .32s cubic-bezier(.2,.7,.2,1);
+}
+.nav .links a:hover::after { right: 0; }
+
+a.tag { position: relative; }
+a.tag:hover { box-shadow: 0 0 0 1px var(--accent), 0 6px 18px color-mix(in oklab, var(--accent), transparent 70%); }
+
+/* ---- FOOTER links: slide + accent on hover ---- */
+.footer .credits .col a:not(.stream a) { position: relative; transition: color .2s, transform .25s cubic-bezier(.2,.7,.2,1); }
+.footer .credits .col a:not(.stream a):hover { transform: translateX(6px); }
+.footer .credits .col a:not(.stream a)::before {
+  content: ""; position: absolute; left: -12px; top: 50%; width: 6px; height: 1px;
+  background: var(--accent); transform: scaleX(0); transform-origin: left;
+  transition: transform .25s cubic-bezier(.2,.7,.2,1);
+}
+.footer .credits .col a:not(.stream a):hover::before { transform: scaleX(1); }
+.footer .credits .col .stream a { transition: background .2s, color .2s, border-color .2s, transform .2s; }
+.footer .credits .col .stream a:hover { transform: translateY(-2px); }
+
+/* ---- TRACK rows: waveform dances on hover (even when not playing) ---- */
+.track:hover .wave i {
+  animation-name: waveHover;
+  animation-duration: 1.15s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  /* per-bar animation-delay comes from the inline style set in Waveform */
+}
+@keyframes waveHover { 0%,100% { transform: scaleY(0.78); } 50% { transform: scaleY(1.18); } }
+/* the active/playing pulse keeps priority */
+.track.active .wave i.playing { animation-name: bar; animation-duration: 0.9s; }
+
+/* ---- touch / coarse pointers: drop cursor-only flourishes ---- */
+@media (hover: none) {
+  .js-motion .poster, .js-motion .billboard { transform: none !important; }
+}

@@ -1,0 +1,105 @@
+/* ============================================================
+   process.css — "the spaces in between"
+   ONE motion language for the whole page (warm paper, film grain,
+   big display type). Content sections reveal with a smooth fade-rise;
+   the seams between them are an artistic transition: signal-lock +
+   kinetic Syne type. Scroll-scrubbed, reversible, monochrome with a
+   moderate accent. Intensity scales from one knob: --motion (0..1).
+   ============================================================ */
+
+:root { --motion: 0.7; }
+
+/* ------------------------------------------------------------------
+   1. shared reveal — the site's smooth fade-rise, the single entrance
+      for content sections AND the seams' overall fade-in.
+   ------------------------------------------------------------------ */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(calc(28px * var(--motion)));
+  transition:
+    opacity 0.9s cubic-bezier(.2,.7,.2,1),
+    transform 0.9s cubic-bezier(.2,.7,.2,1),
+    clip-path 0.9s cubic-bezier(.2,.7,.2,1),
+    filter 0.9s cubic-bezier(.2,.7,.2,1);
+}
+[data-reveal][data-visible] { opacity: 1; transform: none; }
+
+/* Resolve (the shipped reveal): softens in from a slight blur, echoing grain */
+[data-tx="resolve"] [data-reveal] { filter: blur(calc(5px * var(--motion))); }
+[data-tx="resolve"] [data-reveal][data-visible] { filter: blur(0); }
+
+/* section heads rise a hair later for a gentle cascade */
+[data-reveal][data-visible] .section-head { animation: headRise 0.9s 0.06s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes headRise { 0% { opacity: 0; transform: translateY(calc(18px * var(--motion))); } 100% { opacity: 1; transform: none; } }
+
+/* ==================================================================
+   2. SEAMS — signal-lock + kinetic type
+   ================================================================== */
+.seam {
+  position: relative;
+  min-height: clamp(300px, 42vh, 480px);
+  display: grid;
+  align-content: center;
+  overflow: hidden;
+  padding: clamp(48px, 8vh, 100px) 0;
+  isolation: isolate;
+  --clarity: 0;
+  --prog: 0.5;
+}
+
+/* field layer: holds only the static (the connective element is the site-wide
+   meandering waveform in wave.js) */
+.seam-field { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+
+/* monochrome static the words tune in from: sits OVER the text and lifts as the
+   seam reaches centre, softly masked so it dissolves into the paper. */
+.seam-static {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background-image: var(--grain-url);
+  background-size: 180px 180px;
+  mix-blend-mode: multiply;
+  opacity: calc((1 - var(--clarity)) * 0.55 * var(--motion));
+  -webkit-mask-image: radial-gradient(125% 100% at 50% 50%, #000 34%, transparent 80%);
+          mask-image: radial-gradient(125% 100% at 50% 50%, #000 34%, transparent 80%);
+  animation: grainShift 0.5s steps(5) infinite;
+}
+
+.seam-inner { position: relative; z-index: 1; }
+
+/* the line — set in Syne, words materialise out of the static (animated in JS) */
+.seam-line {
+  margin: 0 auto;
+  max-width: 18ch;
+  font-family: var(--font-seam);
+  font-weight: 800;
+  font-size: clamp(34px, 5.6vw, 80px);
+  line-height: 1.0;
+  letter-spacing: -0.015em;
+  color: var(--fg);
+  text-wrap: balance;
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 0.06em 0.3em;
+}
+.seam-word { display: inline-block; white-space: pre; will-change: filter, opacity, transform; }
+.seam-word.is-accent { color: var(--accent); }
+
+/* ---- per-chapter variations (same system, different beat) ---- */
+/* The Idea — everything at once: a touch more static */
+.seam[data-variant="idea"] .seam-static { opacity: calc((1 - var(--clarity)) * 0.6 * var(--motion)); }
+
+/* The Room — solo & quiet: calmer static */
+.seam[data-variant="room"] .seam-static { opacity: calc((1 - var(--clarity)) * 0.44 * var(--motion)); }
+
+/* In Between — white noise IS the subject: heaviest static */
+.seam[data-variant="between"] .seam-static { opacity: calc((1 - var(--clarity)) * 0.74 * var(--motion)); }
+
+/* ------------------------------------------------------------------
+   3. accessibility fallback
+   ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; transition: none; }
+  [data-reveal][data-visible] .section-head { animation: none; }
+  .seam { --clarity: 1; }
+  .seam-static { display: none; }
+  .seam-word { opacity: 1 !important; filter: none !important; transform: none !important; letter-spacing: 0 !important; }
+}
