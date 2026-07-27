@@ -2,11 +2,12 @@
    Shipped configuration: Slices transition (EQ strips + VHS static burst),
    recurring glitch-tick idle motion, 4s hold. Pauses on hover. */
 import { useEffect, useRef, useState } from "react";
+import { asset } from "./helpers.jsx";
 
 export const BB_FRAMES = [
-  { src: "/posters/bbd_guitar.png", alt: "White Noise digital billboard — electric guitar" },
-  { src: "/posters/bbd_akai.png",   alt: "White Noise digital billboard — MPK pad controller" },
-  { src: "/posters/bbd_synth.png",  alt: "White Noise digital billboard — analog synthesizer" },
+  { src: asset("posters/bbd_guitar.png"), alt: "White Noise digital billboard — electric guitar" },
+  { src: asset("posters/bbd_akai.png"),   alt: "White Noise digital billboard — MPK pad controller" },
+  { src: asset("posters/bbd_synth.png"),  alt: "White Noise digital billboard — analog synthesizer" },
 ];
 const TX_MS = 1050;      // Slices transition length
 const HOLD_MS = 4000;    // per-frame hold

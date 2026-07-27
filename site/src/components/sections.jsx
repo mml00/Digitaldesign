@@ -1,6 +1,6 @@
 /* sections.jsx — Nav, Hero, Trailer, Formats, Posters */
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Reveal, useReveal } from "./helpers.jsx";
+import { Reveal, useReveal, asset } from "./helpers.jsx";
 import { CAMPAIGN_ITEMS, openGallery } from "./Lightbox.jsx";
 import DigiBoard from "./DigiBoard.jsx";
 
@@ -40,7 +40,7 @@ export function Hero() {
   return (
     <header className="hero" id="top">
       <div className="bg">
-        <video ref={vidRef} className="hero-video" src="/media/video_preview_h264-2.mp4" autoPlay loop muted playsInline></video>
+        <video ref={vidRef} className="hero-video" src={asset("media/video_preview_h264-2.mp4")} autoPlay loop muted playsInline></video>
       </div>
       <div className="scrim"></div>
       <div className="content">
@@ -91,7 +91,7 @@ export function Trailer() {
     <section className="section trailer-section" id="trailer">
       <div className={"trailer-frame" + (playing ? " playing" : "")} data-reveal ref={useReveal()}
       onClick={toggle} title={playing ? "Click to pause" : "Click to play"}>
-        <video ref={vidRef} src="/media/trailetWN20mb.mp4" muted loop playsInline preload="auto" autoPlay></video>
+        <video ref={vidRef} src={asset("media/trailetWN20mb.mp4")} muted loop playsInline preload="auto" autoPlay></video>
         <button className="corner br sound" onClick={(e) => {
           e.stopPropagation();
           setSoundOn((s) => {
@@ -172,18 +172,18 @@ export function Formats() {
               {i === 0 ? (
                 <div className="vinyl-stage">
                   <div className="record">
-                    <div className="label"><img className="baked-cover" src="/posters/VinylLabel.webp" alt="White Noise — vinyl center label" /></div>
+                    <div className="label"><img className="baked-cover" src={asset("posters/VinylLabel.webp")} alt="White Noise — vinyl center label" /></div>
                     <div className="spindle"></div>
                   </div>
-                  <div className="vinyl-sleeve"><img className="baked-cover" src="/posters/VinylCover1.webp" alt="White Noise — 12&quot; vinyl sleeve" /></div>
+                  <div className="vinyl-sleeve"><img className="baked-cover" src={asset("posters/VinylCover1.webp")} alt="White Noise — 12&quot; vinyl sleeve" /></div>
                 </div>
               ) : (
                 <div className="cd-stage">
                   <div className="cd-disc">
-                    <img className="baked-cover" src="/posters/CD_DiscFace.webp" alt="White Noise — CD disc face" />
+                    <img className="baked-cover" src={asset("posters/CD_DiscFace.webp")} alt="White Noise — CD disc face" />
                     <div className="hole"></div>
                   </div>
-                  <div className="cd-case"><img className="baked-cover" src="/posters/coverCD.webp" alt="White Noise — CD cover" /></div>
+                  <div className="cd-case"><img className="baked-cover" src={asset("posters/coverCD.webp")} alt="White Noise — CD cover" /></div>
                 </div>
               )}
             </div>
@@ -245,7 +245,7 @@ export function Posters() {
         <div className="billboards-stop" id="billboards">
         <Reveal className="billboard-wrap">
           <div className="billboard" title="48 Sheet Billboard · Out Of Home" onClick={() => openGallery(3)}>
-            <img className="baked-cover" src="/posters/Billboard_1_full.webp" alt="White Noise — 48 sheet billboard" />
+            <img className="baked-cover" src={asset("posters/Billboard_1_full.webp")} alt="White Noise — 48 sheet billboard" />
           </div>
         </Reveal>
         <Reveal className="billboard-wrap" delay={100}>

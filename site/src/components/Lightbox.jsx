@@ -3,12 +3,13 @@
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import DigiBoard, { BB_FRAMES } from "./DigiBoard.jsx";
+import { asset } from "./helpers.jsx";
 
 export const CAMPAIGN_ITEMS = [
-  { id: "poster-1",    desc: "A1 Poster · Keys",                     art: "/posters/Plakat_1.webp",        wide: false },
-  { id: "poster-2",    desc: "A1 Poster · Guitar",                   art: "/posters/Plakat_2.webp",        wide: false },
-  { id: "poster-3",    desc: "A1 Poster · Synth",                    art: "/posters/Plakat_3.webp",        wide: false },
-  { id: "billboard-1", desc: "48 Sheet Billboard · Out Of Home",     art: "/posters/Billboard_1_full.webp", wide: true },
+  { id: "poster-1",    desc: "A1 Poster · Keys",                     art: asset("posters/Plakat_1.webp"),        wide: false },
+  { id: "poster-2",    desc: "A1 Poster · Guitar",                   art: asset("posters/Plakat_2.webp"),        wide: false },
+  { id: "poster-3",    desc: "A1 Poster · Synth",                    art: asset("posters/Plakat_3.webp"),        wide: false },
+  { id: "billboard-1", desc: "48 Sheet Billboard · Out Of Home",     art: asset("posters/Billboard_1_full.webp"), wide: true },
   { id: "billboard-2", desc: "Digital Transit Board · Motion Ready", art: BB_FRAMES[0].src,                wide: true },
 ];
 

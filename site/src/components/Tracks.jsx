@@ -1,10 +1,10 @@
 /* Tracks — tracklist (waveform + real/simulated playback) and Footer */
 import { useEffect, useRef, useState } from "react";
-import { PauseIcon, PlayIcon, Reveal, Waveform } from "./helpers.jsx";
+import { PauseIcon, PlayIcon, Reveal, Waveform, asset } from "./helpers.jsx";
 
 const TRACKS = [
-  { t: "Track One",         d: "3:42", feat: null, src: "/media/Wiseman_Chop.mp3" },
-  { t: "Track Two",         d: "2:58", feat: null, src: "/media/Need_it_Mix.mp3" },
+  { t: "Track One",         d: "3:42", feat: null, src: asset("media/Wiseman_Chop.mp3") },
+  { t: "Track Two",         d: "2:58", feat: null, src: asset("media/Need_it_Mix.mp3") },
   { t: "Track Title Three", d: "4:11", feat: null },
   { t: "Track Title Four",  d: "3:20", feat: null },
   { t: "Track Title Five",  d: "3:55", feat: "feat. GUEST" },

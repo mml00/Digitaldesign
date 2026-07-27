@@ -1,6 +1,10 @@
 /* helpers.jsx — shared primitives for the White Noise page */
 import { useEffect, useRef } from "react";
 
+/* public-asset URL that respects the deploy base path (e.g. GitHub Pages
+   serves the site under /<repo>/, so absolute "/posters/…" would 404) */
+export const asset = (p) => import.meta.env.BASE_URL + p;
+
 /* deterministic PRNG so waveforms are stable across renders */
 export function mulberry32(a) {
   return function () {
